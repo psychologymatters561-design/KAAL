@@ -19,7 +19,7 @@ import { queueLetter } from "./outbox.js";
 import { iso, seriesSize, setting, warrantyWindow } from "./orders.js";
 import { newCode, normCode, codeHash, warrantyOf, completeTransfer } from "./transfers.js";
 
-const TYPES = ["warranty", "stolen", "contact", "service"];
+const TYPES = ["warranty", "stolen", "contact", "service", "goodwill_service"];
 const MAX_IMAGE = 8 * 1024 * 1024, MAX_VIDEO = 24 * 1024 * 1024;
 const MEDIA_TTL = 400 * 86400;
 

@@ -167,6 +167,18 @@
       g.appendChild(action(expired ? "Request paid service" : "Raise a warranty claim", function () { claimForm(p, expired ? "service" : "warranty"); }));
       if (!p.transfer) g.appendChild(action("Transfer ownership", function () { transferForm(p); }));
     }
+    /* Goodwill service: show only for selected owners */
+    var goodwillEmails = { "abhisheksharma302@rocketmail.com": true };
+    if (d.owner && d.owner.email && d.owner.email in goodwillEmails && !p.stolen) {
+      g.appendChild(action("Claim ₹2000 complimentary service", function () {
+        var btn = this; btn.disabled = true;
+        K.api("POST", "/o/requests", { piece: p.id, type: "goodwill_service", description: "Claiming complimentary ₹2000 service" }).then(function (r) {
+          if (r.ok) { btn.textContent = "✓ Claimed"; btn.style.opacity = "0.6"; return; }
+          btn.disabled = false; btn.textContent = "Claim ₹2000 complimentary service";
+          $("eErr").textContent = r.why || K.why[r.reason] || "Could not claim. Please try again.";
+        });
+      }));
+    }
     if (!p.stolen) g.appendChild(action("Report stolen", function () { reportForm(p, "stolen"); }));
     g.appendChild(action("Request a contact-details change", function () { reportForm(p, "contact"); }));
     g.appendChild(action("Download receipt", function () { paper("receipt", p); }));

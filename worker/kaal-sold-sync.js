@@ -105,6 +105,7 @@ import { registryRoute, since } from "./registry-public.js";
 import { sessionOf, authOn, same } from "./auth.js";
 import { houseFacts, houseDeliver, opsPublicKey, houseList, sendAsked, askedHealth } from "./house.js";
 import { applyStockHtml, applyStockLlms, editionJson, configOf, stockOf, istDay as stockDay, inr } from "./stock.js";
+import { emailApi } from "./email-api.js";
 
 const HOLD_SECONDS = 12 * 60;
 /* With the registry on, a hold is the brief's ten minutes, kept in D1;
@@ -160,6 +161,8 @@ export default {
     if (path === "/health") return health(env);
     /* Meta's WhatsApp webhook: signed with the app secret (worker/whatsapp.js). */
     if (path === "/wa/webhook") return waWebhook(request, env, ctx, { onFailed: (rec, why) => waFallbackEmail(env, rec, why) });
+    /* Email API: send custom emails via Resend securely (worker/email-api.js). */
+    if (path === "/api/send-email") return emailApi(request, env);
     if (path === "/ops/run") return opsRun(request, env);
 
     if (request.method === "OPTIONS") return preflight(request, env);

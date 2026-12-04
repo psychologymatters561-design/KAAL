@@ -149,6 +149,10 @@ REFUND_EMAIL    = "on"
 #                                              separated. Without it, they go
 #                                              to connect@thekaal.co
 # (BREVO_API_KEY works instead of Resend; Resend wins if both are set.)
+#
+# Custom email API (worker/email-api.js): send emails via /api/send-email:
+#   wrangler secret put EMAIL_API_TOKEN        token required in X-Email-Token header
+#                                              to prevent unauthorized email sending
 # The owner's private desk, <worker>/desk (docs/desk.md). Shut until set:
 #   wrangler secret put DESK_PASSCODE          ten characters or more;
 #                                              changing it signs every
